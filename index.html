@@ -404,6 +404,27 @@
       height: 100%;
     }
 
+    .br-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .policy-link {
+      font-size: .5rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .6;
+      color: inherit;
+      text-decoration: none;
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .policy-link:hover { opacity: 1; text-decoration: underline; }
+
     .geo {
       font-size: .55rem;
       letter-spacing: .1em;
@@ -777,8 +798,10 @@
           <button class="lang-btn" onclick="setLang('en')" aria-pressed="false">EN</button>
         </div>
 
-        <p class="geo">Россия<br>Зарубежные проекты</p>
-        <a id="policy-link" href="/privacy.html" style="font-size:11px;opacity:.6;color:inherit;">Политика обработки персональных данных</a>
+        <div class="br-footer">
+          <p class="geo">Россия<br>Зарубежные проекты</p>
+          <a id="policy-link" class="policy-link" href="/privacy.html">Политика обработки<br>персональных данных</a>
+        </div>
       </div>
     </section>
 
@@ -894,6 +917,10 @@
         cta_hh: 'hh.ru',
         cta_scholar: 'Google Scholar',
         geo: 'Россия<br>Зарубежные проекты',
+        badge: 'Нефтегаз · Flow Assurance · Production Engineering',
+        expertise: 'Инструменты &amp; Экспертиза',
+        stats: ['Проектов<br>в год', 'Патента<br>на изобретение', 'Лет авторских<br>курсов'],
+        policy: ['Политика обработки<br>персональных данных', '/privacy.html'],
       },
       en: {
         h1: 'Eugene<br>Demin',
@@ -909,6 +936,10 @@
         cta_hh: 'hh.ru',
         cta_scholar: 'Google Scholar',
         geo: 'Russia<br>International Projects',
+        badge: 'Oil &amp; Gas · Flow Assurance · Production Engineering',
+        expertise: 'Tools &amp; Expertise',
+        stats: ['Projects<br>per year', 'Invention<br>patents', 'Years of<br>own courses'],
+        policy: ['Privacy<br>policy', '/privacy-en.html'],
       }
     };
 
@@ -928,9 +959,12 @@
         btn.innerHTML = ICONS[key] + ' ' + label;
       });
       document.querySelector('.geo').innerHTML = d.geo;
+      document.querySelector('.badge').innerHTML = d.badge;
+      document.querySelector('.expertise-header').innerHTML = d.expertise;
+      document.querySelectorAll('.stat-lbl').forEach((e, i) => { e.innerHTML = d.stats[i]; });
       const pl = document.getElementById('policy-link');
-      pl.textContent = lang === 'en' ? 'Privacy policy' : 'Политика обработки персональных данных';
-      pl.href = lang === 'en' ? '/privacy-en.html' : '/privacy.html';
+      pl.innerHTML = d.policy[0];
+      pl.href = d.policy[1];
       document.querySelectorAll('.lang-btn').forEach(b => { b.classList.toggle('active', b.textContent.toLowerCase() === lang); });
       document.documentElement.lang = lang;
     }
