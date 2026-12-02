@@ -778,6 +778,7 @@
         </div>
 
         <p class="geo">Россия<br>Зарубежные проекты</p>
+        <a id="policy-link" href="/privacy.html" style="font-size:11px;opacity:.6;color:inherit;">Политика обработки персональных данных</a>
       </div>
     </section>
 
@@ -927,6 +928,9 @@
         btn.innerHTML = ICONS[key] + ' ' + label;
       });
       document.querySelector('.geo').innerHTML = d.geo;
+      const pl = document.getElementById('policy-link');
+      pl.textContent = lang === 'en' ? 'Privacy policy' : 'Политика обработки персональных данных';
+      pl.href = lang === 'en' ? '/privacy-en.html' : '/privacy.html';
       document.querySelectorAll('.lang-btn').forEach(b => { b.classList.toggle('active', b.textContent.toLowerCase() === lang); });
       document.documentElement.lang = lang;
     }
